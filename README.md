@@ -10,12 +10,17 @@ All modules in this repo are released for use "AS IS" without any warranties of 
 If you require support please contact us via glo.systems.
 
 ## How it works
+
 - Each directory should refer to a specific container. The name of the directory will be
   used as the container image name.
-- Within each directory there **MUST** be a versions.yaml and a Dockerfile at minimum.
+- Within each directory there **MUST** be a Dockerfile, and a versions.yaml or a
+  matrix.py, at minimum.
 - Although not required, a README.md in each directory is always nice.
 - The versions.yaml describes a matrix of inputs, which will be used to build the
   Dockerfile.
+  - Where a cartesian product of versions doesn't fit, a directory's own matrix.py
+    builds the matrix instead: it runs in the directory and prints the same JSON as
+    `.github/matrix.py`. See postgres-pgbackrest.
 - We use renovate annotations to help automatically bump versions.
   - Additional packageRules may be required.
 - GitHub actions are used to detect changes at a directory level, which then delegates

@@ -9,14 +9,14 @@ on:
       directory:
         required: true
         type: string
-        description: "Directory containing Dockerfile and versions.yaml"
+        description: "Directory containing a Dockerfile, and a versions.yaml or matrix.py"
 
   workflow_call:
     inputs:
       directory:
         required: true
         type: string
-        description: "Directory containing Dockerfile and versions.yaml"
+        description: "Directory containing a Dockerfile, and a versions.yaml or matrix.py"
 
 jobs:
   parse-versions:
@@ -27,10 +27,19 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v7
 
-      - name: Parse versions.yaml and create matrix
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v10.4.2
+
+      - name: Create matrix
         id: set-matrix
+        # A directory with its own matrix.py builds its matrix itself, declaring its own
+        # dependencies for uv; the rest use the shared generator over their versions.yaml.
         run: |
-          matrix_json=$(yq eval -o=json "${{ inputs.directory }}/versions.yaml" | python ./.github/matrix.py)
+          if [ -f "${{ inputs.directory }}/matrix.py" ]; then
+            matrix_json=$(cd "${{ inputs.directory }}" && uv run matrix.py)
+          else
+            matrix_json=$(yq eval -o=json "${{ inputs.directory }}/versions.yaml" | python ./.github/matrix.py)
+          fi
           echo "matrix=$matrix_json" >> $GITHUB_OUTPUT
           echo "Generated matrix:"
           echo "$matrix_json" | yq -o json
