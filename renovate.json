@@ -6,8 +6,8 @@
   "customManagers": [
     {
       "customType": "regex",
-      "description": "Process Annotations in versions.yaml",
-      "managerFilePatterns": ["/(^|/)versions.yaml$/"],
+      "description": "Process Annotations in versions.yaml and postgres.yaml",
+      "managerFilePatterns": ["/(^|/)versions.yaml$/", "/(^|/)postgres.yaml$/"],
       "matchStrings": [
         "datasource=(?<datasource>\\S+) depName=(?<depName>\\S+)\\n.*?\"(?<currentValue>.*)\"\\n"
       ]

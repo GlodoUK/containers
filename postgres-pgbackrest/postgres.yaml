@@ -1,0 +1,38 @@
+# Extensions are the name of the PGDG packages, without the postgresql-<major>-
+# prefix (pgvector, repack, postgis-3).
+
+pgbackrest:
+  # renovate: datasource=deb depName=pgbackrest
+  version: "2.60.1"
+
+postgres:
+  "19":
+    # renovate: datasource=docker depName=postgres
+    version: "19.0"
+    # XXX: 19 suppports REPACK natively
+    extensions: [pgvector, hypopg, pg-hint-plan, pg-wait-sampling]
+  "18":
+    # renovate: datasource=docker depName=postgres
+    version: "18.7"
+    extensions: [pgvector, repack, hypopg, pg-hint-plan, pg-wait-sampling]
+  "17":
+    # renovate: datasource=docker depName=postgres
+    version: "17.12"
+    extensions: [pgvector, repack, hypopg, pg-hint-plan, pg-wait-sampling]
+  "16":
+    # renovate: datasource=docker depName=postgres
+    version: "16.16"
+    extensions: [pgvector, repack, hypopg, pg-hint-plan, pg-wait-sampling]
+  "15":
+    # renovate: datasource=docker depName=postgres
+    version: "15.20"
+    extensions: [pgvector, repack, hypopg, pg-hint-plan, pg-wait-sampling]
+  # 13 and 14 are end of life: pgvector stays at 0.8.7 on them.
+  "14":
+    # renovate: datasource=docker depName=postgres
+    version: "14.25"
+    extensions: [pgvector, repack, hypopg, pg-hint-plan, pg-wait-sampling]
+  "13":
+    # renovate: datasource=docker depName=postgres
+    version: "13.23"
+    extensions: [pgvector, repack, hypopg, pg-hint-plan, pg-wait-sampling]
