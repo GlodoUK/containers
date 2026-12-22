@@ -3,7 +3,7 @@
 
 pgbackrest:
   # renovate: datasource=deb depName=pgbackrest
-  version: "2.60.1"
+  version: "2.60.2"
 
 postgres:
   "19":
